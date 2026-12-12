@@ -1,0 +1,27 @@
+/* Tailwind v4 for NOVA's new surfaces (Software Factory first).
+   - No preflight/reset: existing NOVA pages keep their exact look.
+   - Utilities are !important so they win over NOVA's unlayered element styles where both apply.
+   - Colours are NOVA's own theme variables, so light/dark mode follow the existing theme toggle. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) important;
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary-soft: var(--on-primary-soft);
+  --color-tertiary: var(--tertiary);
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --color-cyan: var(--cyan);
+  --radius-nova: var(--radius);
+  --shadow-nova: var(--shadow);
+}

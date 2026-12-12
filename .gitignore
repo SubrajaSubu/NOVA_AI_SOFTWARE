@@ -1,0 +1,17 @@
+# secrets
+.env
+.env.*
+!.env.example
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.db
+# misc
+env-report.txt
+node_modules/
+dist/
+# factory generated projects
+factory-workspaces/
+*.bak
