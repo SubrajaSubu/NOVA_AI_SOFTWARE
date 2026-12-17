@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Logo } from '../../components/Logo'
 import { ThemeToggle } from '../../components/ThemeToggle'
-import { NovaOrb } from '../../components/orb/NovaOrb'
+import { NovaBot } from '../../components/bot/NovaBot'
 import { useAuth } from '../../auth/context'
 
 export function AuthLayout({ title, subtitle, children }: { title: string; subtitle: string; children: ReactNode }) {
@@ -26,7 +26,7 @@ export function AuthLayout({ title, subtitle, children }: { title: string; subti
         <p className="muted small auth-legal">By continuing you agree to the Nova AI terms and privacy policy.</p>
       </div>
       <aside className="auth-visual" aria-hidden="false">
-        <NovaOrb className="auth-orb" />
+        <NovaBot className="auth-bot" />
         <div className="hud-caption">
           <span className="hud-dot" /> NOVA CORE · ONLINE
         </div>

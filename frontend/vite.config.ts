@@ -16,5 +16,6 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: './src/test/setup.ts',
+    testTimeout: 20_000, // the sign-up flows type a lot and are slow on a busy machine
   },
 })

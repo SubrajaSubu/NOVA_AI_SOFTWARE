@@ -2,7 +2,7 @@ import { AlertTriangle, ArrowUp, Check, Copy, FileText, Mic, MicOff, Paperclip, 
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useAuth } from '../auth/context'
-import { NovaOrb } from '../components/orb/NovaOrb'
+import { NovaBot } from '../components/bot/NovaBot'
 import type { FilePayload } from '../lib/ai'
 import { ACCEPT, readAttachment } from '../lib/files'
 import { canSpeak, speak, useSpeechRecognition } from '../lib/voice'
@@ -172,7 +172,7 @@ export function ChatPage() {
       <div className="chat-scroll">
         {empty ? (
           <div className="chat-empty">
-            <NovaOrb className="chat-orb" state={busy ? 'thinking' : 'idle'} />
+            <NovaBot view="bust" className="chat-bot" state={busy ? 'thinking' : 'idle'} />
             <h2>How can I help, {firstName(user?.name ?? '')}?</h2>
             <div className="suggest-grid">
               {SUGGESTIONS.map((s) => (

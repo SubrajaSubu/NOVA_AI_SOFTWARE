@@ -177,6 +177,15 @@ export async function factoryToken(getToken: () => Promise<string | null>, email
     const { token, email: e, exp } = JSON.parse(cached) as { token: string; email: string; exp: number }
     if (e === email && exp > Date.now() + 60_000) return token
   }
+  // Share one request: two first sign-ins at the same moment would both try to create the user.
+  const who = email ?? 'demo@nova.local'
+  if (devLogin?.who !== who) devLogin = { who, token: requestDevToken(email, name).finally(() => (devLogin = null)) }
+  return devLogin.token
+}
+
+let devLogin: { who: string; token: Promise<string> } | null = null
+
+async function requestDevToken(email: string | undefined, name: string | undefined): Promise<string> {
   const r = await fetch(`${API_BASE}/v1/factory/dev-login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

@@ -127,6 +127,27 @@ export function stripForSpeech(md: string) {
     .trim()
 }
 
+/* ---------- Lip sync. Browsers do not expose the synthesised audio, so the mouth follows the text instead: the
+   position comes from word-boundary events when the voice sends them and from the speaking rate otherwise. */
+const CHARS_PER_MS = 0.0145
+let track: { utterance: SpeechSynthesisUtterance; text: string; pos: number; at: number } | null = null
+
+/** How open the mouth is for one letter (0 closed, 1 wide open). */
+export function mouthShape(ch: string): number {
+  const c = ch.toLowerCase()
+  if ('mbpfv'.includes(c)) return 0
+  const open: Record<string, number> = { a: 1, o: 0.85, e: 0.65, u: 0.5, i: 0.5, y: 0.4 }
+  if (c in open) return open[c]
+  return /[\p{L}\p{N}]/u.test(c) ? 0.28 : 0.05
+}
+
+/** Current mouth opening while Nova speaks, 0 when she is silent. Read every frame by the 3D avatar. */
+export function mouthLevel(now = performance.now()): number {
+  if (!track) return 0
+  const i = Math.floor(track.pos + (now - track.at) * CHARS_PER_MS * track.utterance.rate)
+  return i < track.text.length ? mouthShape(track.text[i]) : 0
+}
+
 /** Text-to-speech. Returns a function that stops speaking. */
 export function speak(
   text: string,
@@ -152,15 +173,23 @@ export function speak(
     if (voice) u.voice = voice
     u.rate = opts.rate ?? 1.02
     u.pitch = 0.95
-    if (i === 0) u.onstart = () => opts.onStart?.()
-    if (i === chunks.length - 1) {
-      u.onend = () => !cancelled && opts.onEnd?.()
-      u.onerror = () => !cancelled && opts.onEnd?.()
+    u.onstart = () => {
+      if (cancelled) return
+      track = { utterance: u, text: chunk, pos: 0, at: performance.now() }
+      if (i === 0) opts.onStart?.()
+    }
+    u.onboundary = (e) => {
+      if (track?.utterance === u) track = { ...track, pos: e.charIndex, at: performance.now() }
+    }
+    u.onend = u.onerror = () => {
+      if (track?.utterance === u) track = null
+      if (i === chunks.length - 1 && !cancelled) opts.onEnd?.()
     }
     speechSynthesis.speak(u)
   })
   return () => {
     cancelled = true
+    track = null
     speechSynthesis.cancel()
   }
 }

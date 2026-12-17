@@ -1,15 +1,15 @@
 import { ArrowRight, AudioLines } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { NovaOrb } from '../components/orb/NovaOrb'
-import type { OrbState } from '../components/orb/types'
+import { NovaBot } from '../components/bot/NovaBot'
+import type { BotState } from '../components/bot/types'
 import { speak } from '../lib/voice'
 import { greetingLine } from '../lib/util'
 
 /** Full-screen welcome shown right after login; Nova greets the user by voice. */
 export function GreetingOverlay({ name, voice, voiceURI, onDone }: { name: string; voice: boolean; voiceURI: string; onDone: () => void }) {
   const navigate = useNavigate()
-  const [state, setState] = useState<OrbState>('thinking')
+  const [state, setState] = useState<BotState>('thinking')
   const [typed, setTyped] = useState('')
   const line = greetingLine(name)
   const spoken = `${line} Nova is online and all systems are ready. How can I help you today?`
@@ -54,7 +54,7 @@ export function GreetingOverlay({ name, voice, voiceURI, onDone }: { name: strin
       <div className="hud-corner tr">{now.toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' }).toUpperCase()}</div>
       <div className="hud-corner bl">SYSTEMS · NOMINAL</div>
       <div className="hud-corner br">{now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</div>
-      <NovaOrb state={state} className="greeting-orb" />
+      <NovaBot state={state} className="greeting-bot" />
       <h1 className="greeting-line">
         {typed}
         <span className="caret" aria-hidden="true" />

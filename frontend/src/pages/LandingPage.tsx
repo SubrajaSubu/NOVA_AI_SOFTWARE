@@ -3,7 +3,7 @@ import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Footer } from '../components/Footer'
 import { NavBar } from '../components/NavBar'
-import { NovaOrb } from '../components/orb/NovaOrb'
+import { NovaBot } from '../components/bot/NovaBot'
 import { SectionHeading } from '../components/SectionHeading'
 import { faqs, features, plans } from '../content'
 
@@ -51,7 +51,7 @@ export function LandingPage() {
               <p className="muted small hero-note">Free plan forever · No card needed · Made in India</p>
             </div>
             <div className="hero-visual">
-              <NovaOrb className="hero-orb" />
+              <NovaBot className="hero-bot" />
               <div className="hero-bubble">
                 <AudioLines size={16} /> “Good evening. How can I help you today?”
               </div>
