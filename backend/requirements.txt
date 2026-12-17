@@ -11,3 +11,5 @@ httpx>=0.27,<1
 # Software Factory
 anthropic>=2.20,<3
 langgraph>=1.3,<2
+
+psycopg[binary]
